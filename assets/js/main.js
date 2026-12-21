@@ -26,7 +26,7 @@ $(function () {
       { name: 'Hostinger',      tag: 'DNS Config',      img:  'hostinger.png' },
       { name: 'Cloudflare',     tag: 'CDN & DNS',       icon: 'devicon-cloudflare-plain' },
       { name: 'Helm',           tag: 'K8s packages',    icon: 'devicon-helm-original' },
-      { name: 'Prometheus',     tag: 'Metrics',         icon: 'devicon-prometheus-original' },
+      { name: 'Elasticsearch',  tag: 'K8s logs',        img: 'elasticsearch.jpg' },
       { name: 'Grafana',        tag: 'Dashboards',      icon: 'devicon-grafana-plain' },
       { name: 'Nginx',          tag: 'Web server',      icon: 'devicon-nginx-original' },
       { name: 'Linux',          tag: 'Servers',         icon: 'devicon-linux-plain' },
@@ -90,24 +90,176 @@ $(function () {
   ];
 
   const projects = [
-    { title: 'CI/CD Pipeline', cat: 'DevOps', img: 'project-1.svg',
-      desc: 'Zero-downtime deploys with GitHub Actions, Docker images and blue-green release on Kubernetes.',
-      stack: ['GitHub Actions', 'Docker', 'K8s'] },
-    { title: 'K8s Cluster Setup', cat: 'DevOps', img: 'project-2.svg',
-      desc: 'Production cluster with Bitbucket, Helm, ingress-nginx, cert-manager and autoscaling.',
-      stack: ['Bitbucket', 'Helm', 'AWS EKS'] },
-    { title: 'Monitoring Stack', cat: 'DevOps', img: 'project-3.svg',
-      desc: 'Metrics, logs and alerts for 40+ services using Prometheus, Grafana, Loki and Alertmanager.',
-      stack: ['Prometheus', 'Grafana', 'Loki'] },
-    { title: 'E-commerce API', cat: 'Laravel', img: 'project-4.svg',
-      desc: 'Headless shop API with cart, payments, queues and Redis caching. Fully tested with Pest.',
-      stack: ['Laravel 11', 'Redis', 'MySQL'] },
-    { title: 'School Management', cat: 'Laravel', img: 'project-5.svg',
-      desc: 'Students, classes, attendance and grade reports with role-based access for teachers and admins.',
-      stack: ['Laravel', 'Livewire', 'Bootstrap'] },
-    { title: 'Booking System', cat: 'Laravel', img: 'project-6.svg',
-      desc: 'Online booking for clinics with calendar slots, SMS reminders and an admin dashboard.',
-      stack: ['Laravel', 'jQuery', 'PostgreSQL'] }
+    // DevOps
+    {
+      title: 'CI/CD Pipeline',
+      cat: 'DevOps',
+      img: 'dev1-jenkins.png',
+      desc: 'Automated application build, testing, and deployment pipelines using Jenkins, Ansible, and Git.',
+      stack: ['Jenkins', 'Ansible', 'Git']
+    },
+
+    {
+      title: 'Code Quality & Security Scan',
+      cat: 'DevOps',
+      img: 'dev2-sonarqube.png',
+      desc: 'Automated source code analysis to detect bugs, code smells, vulnerabilities, and maintain code quality using SonarQube.',
+      stack: ['SonarQube', 'Code Analysis', 'Security']
+    },
+
+    {
+      title: 'Harbor Container Registry',
+      cat: 'DevOps',
+      img: 'dev3-harbor.png',
+      desc: 'Managed a private Docker image registry for securely storing, managing, and distributing container images.',
+      stack: ['Harbor', 'Docker', 'Container Registry']
+    },
+
+    {
+      title: 'Mobile App Security Scan',
+      cat: 'DevOps',
+      img: 'dev4-MobSF.png',
+      desc: 'Performed automated mobile application security analysis to identify potential vulnerabilities in Android and iOS applications.',
+      stack: ['MobSF', 'Android', 'iOS']
+    },
+
+    {
+      title: 'Kubernetes Dashboard',
+      cat: 'DevOps',
+      img: 'dev5-k8s-dashboard.png',
+      desc: 'Managed and monitored Kubernetes cluster resources, workloads, deployments, and application services through the Kubernetes Dashboard.',
+      stack: ['Kubernetes', 'Docker', 'Container Management']
+    },
+
+    {
+      title: 'Monitoring Stack',
+      cat: 'DevOps',
+      img: 'dev6-signoz.png',
+      desc: 'Implemented application observability with real-time metrics, distributed tracing, and logs to monitor system performance and troubleshoot issues.',
+      stack: ['SigNoz', 'OpenTelemetry', 'Observability']
+    },
+
+    // Web Development
+    {
+      title: 'Trade & Market',
+      cat: 'Laravel',
+      img: 'p1-trading.png',
+      desc: 'Developed responsive web interfaces for a trading platform, providing market-related information and user-friendly features.',
+      stack: ['HTML', 'CSS', 'JavaScript']
+    },
+
+    {
+      title: 'ShopRunBack System',
+      cat: 'Laravel',
+      img: 'p2-shoprunback.png',
+      desc: 'Developed a web-based shop management system to manage shopping operations, product information, and business activities.',
+      stack: ['Laravel', 'Voyager', 'jQuery', 'MySQL']
+    },
+
+    {
+      title: 'School Management',
+      cat: 'Laravel',
+      img: 'p3-zvalleySchool.png',
+      desc: 'Developed a school management platform to manage students, classes, academic, scholarship and exam.',
+      stack: ['Laravel', 'HTML', 'CSS', 'Bootstrap']
+    },
+
+    {
+      title: 'The Brick LEGO',
+      cat: 'Laravel',
+      img: 'p4-brickLego.png',
+      desc: 'Developed an e-commerce website for LEGO products, including product listings, shopping features, and online store management.',
+      stack: ['Laravel', 'HTML', 'jQuery', 'Bootstrap']
+    },
+
+    {
+      title: 'Cambodia Post',
+      cat: 'Laravel',
+      img: 'p5-cambodiapost.png',
+      desc: 'Contributed to the development of an item management system for tracking and managing sender and receiver information.',
+      stack: ['Laravel', 'HTML', 'jQuery', 'Bootstrap']
+    },
+
+    {
+      title: 'The POS System',
+      cat: 'Laravel',
+      img: 'p6-posSystem.png',
+      desc: 'Developed a Point of Sale (POS) system to manage sales transactions, products, inventory, and daily business operations.',
+      stack: ['Laravel', 'HTML', 'jQuery', 'Bootstrap']
+    },
+
+    {
+      title: 'The Medical System',
+      cat: 'Laravel',
+      img: 'p7-medical.png',
+      desc: 'Developed a medical management system to support patient records, medical information, and healthcare administrative operations.',
+      stack: ['Laravel', 'HTML', 'jQuery', 'Bootstrap']
+    },
+
+    {
+      title: 'ATS E-Commerce',
+      cat: 'Laravel',
+      img: 'p8-ats-ecommerce.png',
+      desc: 'Developed an e-commerce platform with product management, shopping features, and order processing functionality.',
+      stack: ['Laravel', 'HTML', 'jQuery', 'Bootstrap']
+    },
+
+    {
+      title: 'Kampongcham Management System',
+      cat: 'Laravel',
+      img: 'p9-kampongcham.png',
+      desc: 'Developed a provincial management system to support administrative operations, information management, and data organization.',
+      stack: ['Laravel', 'HTML', 'jQuery', 'Bootstrap']
+    },
+
+    // Development
+    {
+      title: 'Flutter Mobile App Development',
+      cat: 'Development',
+      img: 'development-1.png',
+      desc: 'Learned and developed a mobile application using Flutter as part of my university studies.',
+      stack: ['Flutter', 'Dart']
+    },
+
+    {
+      title: 'POS System Project',
+      cat: 'Development',
+      img: 'development-2.png',
+      desc: 'Designed and developed a Point of Sale (POS) system as a practical project to improve my software development skills.',
+      stack: ['PHP', 'MySQL', 'HTML', 'CSS']
+    },
+
+    {
+      title: 'Continuous Learning & Growth',
+      cat: 'Development',
+      img: 'development-3.png',
+      desc: 'Continuously improving my technical skills, exploring new technologies, and learning through hands-on projects and practical experience.',
+      stack: []
+    },
+
+    {
+      title: 'Work Experience',
+      cat: 'Development',
+      img: 'development-4.png',
+      desc: 'Gaining experience by working on real-world projects, collaborating with team members, and solving technical challenges.',
+      stack: []
+    },
+
+    {
+      title: 'University Education',
+      cat: 'Development',
+      img: 'development-5.png',
+      desc: 'Studied Computer Science with a major in Software Development at Norton University, building a strong foundation in programming and software engineering.',
+      stack: ['Computer Science', 'Software Development']
+    },
+
+    {
+      title: 'Academic Assignments',
+      cat: 'Development',
+      img: 'development-6.png',
+      desc: 'Completed academic assignments and practical projects to strengthen programming knowledge, problem-solving abilities, and teamwork skills.',
+      stack: []
+    }
   ];
 
   const certificates = [
@@ -229,14 +381,46 @@ $(function () {
   });
 
   /* ---------------- PROJECT FILTER ---------------- */
-  $('#projectFilters').on('click', 'button', function () {
-    const filter = $(this).data('filter');
-    $(this).addClass('active').siblings().removeClass('active');
+  // $('#projectFilters').on('click', 'button', function () {
+  //   const filter = $(this).data('filter');
+  //   $(this).addClass('active').siblings().removeClass('active');
+  //   $('.project-item').each(function () {
+  //     const match = filter === 'all' || $(this).data('cat') === filter;
+  //     match ? $(this).fadeIn(250) : $(this).hide();
+  //   });
+  // });
+
+  // Default filter when page loads
+  const defaultFilter = 'Laravel';
+
+  function filterProjects(filter, animate = false) {
+    $('#projectFilters button')
+      .removeClass('active')
+      .filter(`[data-filter="${filter}"]`)
+      .addClass('active');
+
     $('.project-item').each(function () {
       const match = filter === 'all' || $(this).data('cat') === filter;
-      match ? $(this).fadeIn(250) : $(this).hide();
+
+      if (animate) {
+        match ? $(this).stop(true, true).fadeIn(250) : $(this).stop(true, true).fadeOut(250);
+      } else {
+        $(this).toggle(match);
+      }
     });
+  }
+
+  // Apply default filter immediately
+  filterProjects(defaultFilter);
+
+  // Handle filter button clicks
+  $('#projectFilters').on('click', 'button', function () {
+    const filter = $(this).data('filter');
+    filterProjects(filter, true);
   });
+
+
+  
 
   /* ---------------- CERTIFICATE SLIDER ---------------- */
   const $slider = $('#certGrid');
@@ -266,6 +450,7 @@ $(function () {
     $('#certModalImg').attr({ src: `assets/images/certificates/${c.img}`, alt: c.title });
     certModal.show();
   });
+
 
   /* ---------------- SCROLL REVEAL & COUNTERS ---------------- */
   $('.section-title, .skill-tile, .project-card, .cert-card, .contact-form').addClass('reveal');
