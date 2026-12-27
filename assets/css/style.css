@@ -104,7 +104,7 @@ body, .navbar, .project-card, .cert-card, .tl-card, .contact-form, .social-list 
 .hero-lead { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 2rem; }
 .hero-stats { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: 2.5rem; }
 .hero-stats strong { display: block; font: 800 2.6rem/1 var(--f-head); }
-.hero-stats strong::after { content: "+"; color: var(--accent); }
+.hero-stats strong.counter::after { content: "+"; color: var(--accent); }
 .hero-stats span { font-size: 14px; color: var(--muted); }
 
 .hero-photo { position: relative; max-width: 420px; margin: 0 auto; }
